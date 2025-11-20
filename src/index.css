@@ -1,0 +1,68 @@
+@import "tailwindcss";
+
+/*
+	Theme variables and a simple "gray" theme.
+	Apply the gray theme by adding `class="theme-gray"` to the <body> (or top-level wrapper).
+	This file intentionally overrides a few Tailwind utility classes so the gray theme
+	can be applied without changing all component classes.
+*/
+
+:root {
+	--bg: #ffffff;
+	--surface: #ffffff;
+	--muted: #6b7280; /* gray-500 */
+	--text: #111827; /* gray-900 */
+	--border: #e5e7eb; /* gray-200 */
+}
+
+/* Dark-gray theme — toggle by adding `theme-dark` class */
+.theme-dark {
+	--bg: #121212; /* very dark gray background */
+	--surface: #1f2937; /* gray-800 - card surfaces */
+	--muted: #9ca3af; /* gray-400 - muted text/icons */
+	--text: #e5e7eb; /* gray-200 - main text on dark bg */
+	--border: #374151; /* gray-700 - borders */
+}
+
+/* Apply base colors using variables */
+html, body {
+	background-color: var(--bg);
+	color: var(--text);
+}
+
+/* When the theme is active, override a few common Tailwind utility classes so
+	 existing components get the gray styling without editing each file. */
+.theme-dark .bg-white { background-color: var(--surface) !important; }
+.theme-dark .text-gray-700 { color: var(--muted) !important; }
+.theme-dark .text-gray-800 { color: var(--text) !important; }
+.theme-dark .border-gray-800 { border-color: var(--border) !important; }
+.theme-dark .from-gray-50 { --tw-gradient-from: var(--bg) !important; }
+.theme-dark .to-white { --tw-gradient-to: var(--surface) !important; }
+
+/* Make common lighter text classes more visible in dark theme */
+.theme-dark .text-white { color: var(--text) !important; }
+.theme-dark .text-gray-300,
+.theme-dark .text-gray-400,
+.theme-dark .text-gray-500 { color: var(--muted) !important; }
+
+/* Prevent utilities that set black text on hover from becoming unreadable */
+.theme-dark .hover\:text-black:hover { color: var(--text) !important; }
+
+/* Ensure very dark backgrounds used in some components are acceptable */
+.theme-dark .bg-gray-900 { background-color: #0b0b0b !important; }
+
+/* Category selector specific: in dark theme, make category names dark-gray for better visibility */
+.theme-dark .category-item { background-color: #111827 !important; }
+.theme-dark .category-item:hover { background-color: #1f2937 !important; }
+.theme-dark .category-name { color: #9ca3af !important; }
+
+/* Structural elements fallback when theme is applied */
+.theme-dark header, .theme-dark footer, .theme-dark main, .theme-dark .app {
+	background-color: var(--bg);
+	color: var(--text);
+}
+
+/* Small helper: slightly darker surface for cards when dark theme enabled */
+.theme-dark .card, .theme-dark .bg-card { background-color: #111827 !important; }
+
+/* End theme overrides */
