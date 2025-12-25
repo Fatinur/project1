@@ -32,7 +32,7 @@ const Navbar = () => {
 
           {/* Logo */}
           <div className="text-2xl font-bold cursor-pointer">
-            MyLogo
+           Logo
           </div>
 
           {/* Desktop Links */}
